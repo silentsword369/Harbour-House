@@ -1,0 +1,33 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: url('https://i.pinimg.com/originals/19/a1/b2/19a1b216f31a5d18a054aef242ccacab.jpg') center/cover;
+    color: #fff;
+}
+
+header {
+    background: rgba(0, 0, 0, 0.5);
+    text-align: center;
+    padding: 1em;
+}
+
+h1 {
+    margin: 0;
+}
+
+.content {
+    max-width: 800px;
+    margin: 2em auto;
+    padding: 2em;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 8px;
+}
+
+h2 {
+    color: #ffd700; /* Golden yellow color */
+}
+
+p {
+    line-height: 1.6;
+}

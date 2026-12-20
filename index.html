@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Harbour House – Rooms and reservations</title>
+<meta name="description" content="Browse rooms, check dates and reserve a stay at The Harbour House, a small harbourfront hotel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="The Harbour House, home">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 17c3 0 3-2 6-2s3 2 6 2 3-2 6-2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 21c3 0 3-2 6-2s3 2 6 2 3-2 6-2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="9" r="2.5" fill="currentColor"/></svg>
+    <span>The Harbour House</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#rooms">Rooms</a>
+    <a href="#stay">Your stay</a>
+    <a href="#dining">Dining</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-small" href="#book">Check dates</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <svg class="hero-art" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9DED8"/><stop offset="1" stop-color="#F1EEE4"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F7F86"/><stop offset="1" stop-color="#173B4D"/></linearGradient>
+    </defs>
+    <rect width="1200" height="700" fill="url(#sky)"/>
+    <circle cx="880" cy="330" r="74" fill="#C79A52"/>
+    <rect y="400" width="1200" height="300" fill="url(#sea)"/>
+    <g stroke="#F1EEE4" stroke-opacity=".35" stroke-width="2" fill="none">
+      <path d="M0 440h1200M0 480h1200M0 530h1200M0 590h1200M0 660h1200" stroke-dasharray="90 40 30 60"/>
+    </g>
+    <path d="M760 420h240l-28 28H788z" fill="#0F2A3D"/>
+    <path d="M880 330v90M880 340l52 62h-52z" stroke="#0F2A3D" stroke-width="3" fill="#F1EEE4"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1>Rooms on the water, booked in a minute.</h1>
+      <p>Twenty-four rooms above the old harbour. Pick your dates, see the full price including tax, and reserve without an account.</p>
+    </div>
+
+    <form class="booking" id="book" novalidate aria-labelledby="book-title">
+      <h2 id="book-title">Check availability</h2>
+      <div class="row two">
+        <label>Check-in
+          <input type="date" id="checkin" required>
+        </label>
+        <label>Check-out
+          <input type="date" id="checkout" required>
+        </label>
+      </div>
+      <div class="row two">
+        <label>Guests
+          <select id="guests">
+            <option value="1">1 guest</option>
+            <option value="2" selected>2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+          </select>
+        </label>
+        <label>Room
+          <select id="roomSelect"></select>
+        </label>
+      </div>
+
+      <p class="notice" id="bookingNotice" role="alert" hidden></p>
+
+      <dl class="summary" id="summary" aria-live="polite">
+        <div><dt id="sumRoomLabel">Room</dt><dd id="sumRoom">–</dd></div>
+        <div><dt>Nights</dt><dd id="sumNights">–</dd></div>
+        <div><dt>Room charge</dt><dd id="sumSub">–</dd></div>
+        <div><dt id="sumGstLabel">GST</dt><dd id="sumGst">–</dd></div>
+        <div class="total"><dt>Total</dt><dd id="sumTotal">–</dd></div>
+      </dl>
+      <button type="submit" class="btn" id="reserveBtn">Reserve this room</button>
+    </form>
+  </div>
+</section>
+
+<section class="rooms" id="rooms" aria-labelledby="rooms-title">
+  <div class="section-head">
+    <h2 id="rooms-title">Rooms</h2>
+    <p id="roomsHint">Showing rooms for 2 guests.</p>
+  </div>
+  <div class="room-list" id="roomList"></div>
+</section>
+
+<section class="stay" id="stay" aria-labelledby="stay-title">
+  <h2 id="stay-title">Your stay</h2>
+  <div class="facts">
+    <div>
+      <h3>Arrival</h3>
+      <p>Check-in from 2 pm. Check-out by 11 am. Early arrival and late departure are held for you when the room is free.</p>
+    </div>
+    <div>
+      <h3>Included in every room</h3>
+      <p>Air conditioning, fibre Wi-Fi, filter coffee and tea, a safe, and a work desk with a proper chair.</p>
+    </div>
+    <div>
+      <h3>Getting here</h3>
+      <p>Twenty-five minutes from the airport. We arrange a taxi at a fixed fare if you share your flight number.</p>
+    </div>
+    <div>
+      <h3>Changing your plans</h3>
+      <p>Cancel free of charge up to 48 hours before check-in. After that, the first night is charged.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dining" id="dining" aria-labelledby="dining-title">
+  <h2 id="dining-title">Dining</h2>
+  <p class="lede">One kitchen, three services. Breakfast is included with Deluxe rooms and above.</p>
+  <table>
+    <thead><tr><th scope="col">Service</th><th scope="col">Hours</th><th scope="col">Where</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Breakfast</th><td>7:00 am to 10:30 am</td><td>Harbour terrace</td></tr>
+      <tr><th scope="row">Lunch</th><td>12:30 pm to 3:00 pm</td><td>Courtyard</td></tr>
+      <tr><th scope="row">Dinner</th><td>7:00 pm to 10:30 pm</td><td>Dining room</td></tr>
+      <tr><th scope="row">Room service</th><td>7:00 am to 11:00 pm</td><td>Your room</td></tr>
+    </tbody>
+  </table>
+</section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div>
+    <h2>The Harbour House</h2>
+    <p>Harbour Road, Kochi, Kerala</p>
+    <p><a href="tel:+914840000000">+91 484 000 0000</a><br><a href="mailto:hello@harbourhouse.example">hello@harbourhouse.example</a></p>
+  </div>
+  <p class="fine">Sample hotel site. Rates, rooms and contact details are placeholders and no booking is actually made.</p>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <form method="dialog" id="guestForm" novalidate>
+    <h2 id="dialogTitle">Guest details</h2>
+    <p class="dialog-sub" id="dialogSub"></p>
+    <label>Full name
+      <input type="text" id="gName" autocomplete="name" required>
+    </label>
+    <label>Email
+      <input type="email" id="gEmail" autocomplete="email" required>
+    </label>
+    <label>Phone
+      <input type="tel" id="gPhone" autocomplete="tel" required>
+    </label>
+    <p class="notice" id="formNotice" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-quiet" id="cancelBtn">Back</button>
+      <button type="submit" class="btn" id="confirmBtn">Confirm reservation</button>
+    </div>
+  </form>
+  <div id="done" hidden>
+    <h2>Reservation confirmed</h2>
+    <p class="ref" id="refCode"></p>
+    <p id="doneText"></p>
+    <p class="fine">This is a sample site: nothing was sent and no payment was taken.</p>
+    <div class="dialog-actions"><button type="button" class="btn" id="closeBtn">Close</button></div>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
